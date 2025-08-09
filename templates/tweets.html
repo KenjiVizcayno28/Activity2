@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% block content %}
+    <div class = "container">
+        <div class = "row">
+            <div class="col-sm-6 col-12">
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in TweetForm %}
+                        {{ field }}
+                    {% endfor %}
+                    <input type ="text" class = "form-control" placeholder="Enter content here!" name="content"><br>
+                    <input type="image" class="image-field" placeholder="Select an image" name="image"><br>
+                    <button type ='submit' class="btn btn-primary">Submit Image</button><br>
+                    <button type ='submit' class="btn btn-primary">Submit Tweet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+</body>
+</html>
